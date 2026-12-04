@@ -10,7 +10,6 @@
 QToolButton[activity_item="true"] {
     background-color: transparent;
     border: none;
-    border-left: 2px solid transparent;
     border-radius: ${metrics.radius};
     color: ${texts.secondary.color};
     font-family: ${texts.secondary.family};
@@ -27,7 +26,6 @@ QToolButton[activity_item="true"]:hover {
 }
 QToolButton[activity_item="true"]:checked {
     background-color: ${colors.primary_bg};
-    border-left: 2px solid ${colors.primary_fg};
     color: ${colors.primary_fg};
 }
 QToolButton[activity_action="true"] {
