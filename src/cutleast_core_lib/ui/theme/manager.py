@@ -36,6 +36,7 @@ class ThemeManager(SingletonQObject):
         ":/core-lib/styles/info_grid.qss",
         ":/core-lib/styles/inputs.qss",
         ":/core-lib/styles/menu.qss",
+        ":/core-lib/styles/playback_bar.qss",
         ":/core-lib/styles/popup.qss",
         ":/core-lib/styles/progress.qss",
         ":/core-lib/styles/scroll.qss",
