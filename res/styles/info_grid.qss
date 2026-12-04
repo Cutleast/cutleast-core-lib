@@ -1,0 +1,21 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Info Grid */
+#info_grid QLabel[info_label="true"] {
+    color: ${texts.secondary.color};
+    font-family: ${texts.secondary.family};
+    font-size: ${texts.secondary.size};
+}
+#info_grid QLabel[info_value="true"] {
+    color: ${texts.text.color};
+    font-family: ${texts.text.family};
+    font-size: ${texts.text.size};
+}
+#info_grid QLabel[info_value="true"][monospace="true"] {
+    font-family: ${texts.monospace.family};
+}
+#info_grid QLabel[info_value="true"][accent="true"] {
+    color: ${colors.primary_fg};
+}
