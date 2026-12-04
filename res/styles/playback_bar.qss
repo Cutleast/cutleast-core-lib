@@ -1,0 +1,20 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Playback Bar */
+#playback_bar {
+    background-color: transparent;
+}
+#playback_bar QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: ${metrics.radius};
+    padding: ${metrics.spacing_xs};
+}
+#playback_bar QToolButton:hover {
+    background-color: ${colors.surface_hover};
+}
+#playback_bar QLabel {
+    color: ${texts.text.color};
+}
