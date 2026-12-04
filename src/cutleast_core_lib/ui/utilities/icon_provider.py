@@ -394,6 +394,8 @@ class IconProvider(SingletonQObject):
             painter.fillRect(pixmap.rect(), cls.get().__theme.resolve(color_on))
             painter.end()
             icon.addPixmap(pixmap, QIcon.Mode.Normal, QIcon.State.On)
+            # Checked icons keep their color under the mouse.
+            icon.addPixmap(pixmap, QIcon.Mode.Active, QIcon.State.On)
 
             return icon
 
