@@ -253,4 +253,5 @@ class WidgetStateManager(SingletonQObject):
 
         self.save_requested.emit()
 
+        self.__data_path.parent.mkdir(parents=True, exist_ok=True)
         self.__data_path.write_text(self.__states.model_dump_json())
