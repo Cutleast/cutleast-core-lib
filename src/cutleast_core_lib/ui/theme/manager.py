@@ -33,6 +33,7 @@ class ThemeManager(SingletonQObject):
         ":/core-lib/styles/activity_bar.qss",
         ":/core-lib/styles/area.qss",
         ":/core-lib/styles/buttons.qss",
+        ":/core-lib/styles/info_grid.qss",
         ":/core-lib/styles/inputs.qss",
         ":/core-lib/styles/menu.qss",
         ":/core-lib/styles/popup.qss",
