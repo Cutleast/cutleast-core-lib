@@ -47,6 +47,7 @@
         <file>styles/activity_bar.qss</file>
         <file>styles/area.qss</file>
         <file>styles/buttons.qss</file>
+        <file>styles/info_grid.qss</file>
         <file>styles/inputs.qss</file>
         <file>styles/menu.qss</file>
         <file>styles/popup.qss</file>
