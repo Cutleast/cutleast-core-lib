@@ -27,6 +27,7 @@ class ThemeManager(SingletonQObject):
 
     CORE_RES_QSS_FILES: list[str] = [
         ":/core-lib/styles/base.qss",
+        ":/core-lib/styles/command_search_field.qss",
         ":/core-lib/styles/common.qss",
         ":/core-lib/styles/activity_bar.qss",
         ":/core-lib/styles/area.qss",
