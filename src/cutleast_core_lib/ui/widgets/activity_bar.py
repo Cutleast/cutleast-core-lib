@@ -20,8 +20,11 @@ class ActivityBar(QWidget):
     `activity_action` properties.
     """
 
-    ICON_SIZE: int = 20
+    ICON_SIZE: int = 24
     """Edge length of the item icons in pixels."""
+
+    WIDTH: int = 48
+    """Width of the bar in pixels; the items are 44 pixels wide (see the style)."""
 
     currentChanged = Signal(int)
     """
@@ -56,9 +59,10 @@ class ActivityBar(QWidget):
 
         self.setObjectName("activity_bar")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setFixedWidth(ActivityBar.WIDTH)
 
         self.__vlayout = QVBoxLayout()
-        self.__vlayout.setContentsMargins(4, 4, 4, 4)
+        self.__vlayout.setContentsMargins(2, 8, 2, 8)
         self.__vlayout.setSpacing(4)
         self.setLayout(self.__vlayout)
 
