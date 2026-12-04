@@ -13,12 +13,13 @@ QToolButton[activity_item="true"] {
     border-radius: ${metrics.radius};
     color: ${texts.secondary.color};
     font-family: ${texts.secondary.family};
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 400;
-    min-width: 40px;
-    max-width: 40px;
+    min-width: 44px;
+    max-width: 44px;
     min-height: 44px;
-    padding: ${metrics.spacing_s} 0px;
+    max-height: 44px;
+    padding: 2px 0px 0px 0px;
 }
 QToolButton[activity_item="true"]:hover {
     background-color: ${colors.surface_hover};
