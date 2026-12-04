@@ -253,6 +253,5 @@ class WidgetStateManager(SingletonQObject):
 
         self.save_requested.emit()
 
-        # The data folder does not exist yet when an app writes its logs elsewhere.
         self.__data_path.parent.mkdir(parents=True, exist_ok=True)
         self.__data_path.write_text(self.__states.model_dump_json())
