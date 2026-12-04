@@ -61,6 +61,9 @@ class StylesheetEditorWidget(QWidget):
     __revert_button: QPushButton
     __apply_button: QPushButton
 
+    __loaded_stylesheet: str
+    """Stylesheet last loaded into the editor, to detect unsaved edits."""
+
     __find_shortcut: QShortcut
     __escape_shortcut: QShortcut
 
@@ -73,6 +76,8 @@ class StylesheetEditorWidget(QWidget):
         self.__init_ui()
 
         self.__text_edit.setPlainText(ThemeManager.get().stylesheet)
+        # The editor normalizes line breaks, so its own text is the reference.
+        self.__loaded_stylesheet = self.__text_edit.toPlainText()
 
         self.__apply_button.clicked.connect(self.__apply_stylesheet)
         self.__revert_button.clicked.connect(self.__revert_stylesheet)
@@ -255,6 +260,7 @@ class StylesheetEditorWidget(QWidget):
     def __revert_stylesheet(self, apply: bool = True) -> None:
         stylesheet: str = ThemeManager.get().stylesheet
         self.__text_edit.setPlainText(stylesheet)
+        self.__loaded_stylesheet = self.__text_edit.toPlainText()
 
         if apply:
             checked_cast(QApplication, QApplication.instance()).setStyleSheet(stylesheet)
@@ -370,6 +376,11 @@ class StylesheetEditorWidget(QWidget):
         self.__ui_mode_dropdown.blockSignals(True)
         self.__ui_mode_dropdown.setCurrentValue(ThemeManager.get().ui_mode)
         self.__ui_mode_dropdown.blockSignals(False)
+
+        # Without own edits there is nothing to lose: follow the theme silently.
+        if self.__text_edit.toPlainText() == self.__loaded_stylesheet:
+            self.__revert_stylesheet(apply=False)
+            return
 
         messagebox = QMessageBox()
         messagebox.setIcon(QMessageBox.Icon.Information)
