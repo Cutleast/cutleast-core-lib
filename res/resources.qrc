@@ -41,6 +41,7 @@
 
         <!-- Stylesheets -->
         <file>styles/base.qss</file>
+        <file>styles/command_search_field.qss</file>
         <file>styles/common.qss</file>
         <file>styles/activity_bar.qss</file>
         <file>styles/area.qss</file>

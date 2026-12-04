@@ -1,0 +1,32 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Command Search Field */
+#command_search_field {
+    background-color: ${colors.surface};
+    border: ${metrics.border_width} solid ${colors.border};
+    border-radius: ${metrics.radius};
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0px;
+}
+#command_search_field:hover {
+    background-color: ${colors.surface_hover};
+    border-color: ${colors.border_strong};
+}
+#command_search_field QLabel {
+    background-color: transparent;
+    color: ${texts.text.color};
+    font-family: ${texts.text.family};
+    font-size: ${texts.text.size};
+    font-weight: ${texts.text.weight};
+}
+#command_search_field QLabel[command_search_shortcut="true"] {
+    background-color: ${colors.surface_hover};
+    border-radius: ${metrics.radius_xs};
+    color: ${texts.secondary.color};
+    font-size: 11px;
+    max-height: 18px;
+    padding: 0px 6px;
+}
