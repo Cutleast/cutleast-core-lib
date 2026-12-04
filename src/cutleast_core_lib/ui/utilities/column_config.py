@@ -20,9 +20,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from cutleast_core_lib.core.utilities.typing_utils import Comparable
+from cutleast_core_lib.core.utilities.typing_utils import Comparable, not_none
 
 from ..theme.models.types import HexColorStr
+from .icon_provider import IconProvider
 
 # required as Nuitka does not support the new generic class syntax yet
 # TODO: Remove this once Nuitka supports it
@@ -56,6 +57,12 @@ class ColumnConfig(BaseModel, Generic[M], arbitrary_types_allowed=True, frozen=T
 
     title_supplier: Callable[[], str]
     """A callable that returns a localized title for the column."""
+
+    header_tooltip_supplier: Optional[Callable[[], str]] = None
+    """A callable that returns a tooltip text for the column header."""
+
+    header_icon_supplier: Optional[Callable[[], QIcon]] = None
+    """A callable that returns an icon for the column header."""
 
     display_text_getter: Callable[[M], str]
     """A callable that returns the display text for a model instance."""
@@ -105,6 +112,28 @@ class ColumnConfig(BaseModel, Generic[M], arbitrary_types_allowed=True, frozen=T
         """
 
         return self.title_supplier()
+
+    def get_header_tooltip(self) -> str:
+        """
+        Returns:
+            str: Tooltip text for the column header.
+        """
+
+        if self.header_tooltip_supplier is not None:
+            return self.header_tooltip_supplier()
+
+        return ""
+
+    def get_header_icon(self) -> Optional[QIcon]:
+        """
+        Returns:
+            Optional[QIcon]: Icon for the column header.
+        """
+
+        if self.header_icon_supplier is None:
+            return None
+
+        return self.header_icon_supplier()
 
     def get_display_text(self, item: M) -> str:
         """
@@ -284,6 +313,15 @@ class ColumnEnum(Enum):
             tree_widget.headerItem().setTextAlignment(
                 col.index, col.value.header_alignment
             )
+            tree_widget.headerItem().setToolTip(
+                col.index, col.value.get_header_tooltip()
+            )
+            if col.value.get_header_icon() is not None:
+                IconProvider.bind_custom_icon(
+                    tree_widget,
+                    lambda icon, c=col: tree_widget.headerItem().setIcon(c.index, icon),
+                    lambda c=col: not_none(c.value.get_header_icon()),
+                )
 
             if col.value.stretch:
                 tree_widget.header().setStretchLastSection(False)
