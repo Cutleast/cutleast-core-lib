@@ -1,0 +1,22 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Chip Bar */
+QPushButton[chip="true"] {
+    background-color: ${colors.surface};
+    border: none;
+    border-radius: ${metrics.radius};
+    color: ${texts.text.color};
+    font-family: ${texts.emphasized.family};
+    font-size: ${texts.text.size};
+    font-weight: ${texts.emphasized.weight};
+    padding: ${metrics.spacing_s} ${metrics.spacing};
+}
+QPushButton[chip="true"]:hover {
+    background-color: ${colors.surface_hover};
+}
+QPushButton[chip="true"]:checked {
+    background-color: ${colors.primary_bg};
+    color: ${colors.primary_fg};
+}
