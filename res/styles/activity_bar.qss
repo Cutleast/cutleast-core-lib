@@ -1,0 +1,42 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Activity Bar */
+#activity_bar {
+    background-color: ${colors.bg_base};
+    border: none;
+}
+QToolButton[activity_item="true"] {
+    background-color: transparent;
+    border: none;
+    border-left: 2px solid transparent;
+    border-radius: ${metrics.radius};
+    color: ${texts.secondary.color};
+    font-family: ${texts.secondary.family};
+    font-size: 10px;
+    font-weight: 400;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 44px;
+    padding: ${metrics.spacing_s} 0px;
+}
+QToolButton[activity_item="true"]:hover {
+    background-color: ${colors.surface_hover};
+    color: ${texts.text.color};
+}
+QToolButton[activity_item="true"]:checked {
+    background-color: ${colors.primary_bg};
+    border-left: 2px solid ${colors.primary_fg};
+    color: ${colors.primary_fg};
+}
+QToolButton[activity_action="true"] {
+    background-color: transparent;
+    border: none;
+    border-radius: ${metrics.radius};
+    min-width: 32px;
+    min-height: 32px;
+}
+QToolButton[activity_action="true"]:hover {
+    background-color: ${colors.surface_hover};
+}
