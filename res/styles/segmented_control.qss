@@ -1,0 +1,27 @@
+/* 
+ * Copyright (c) Cutleast
+ */
+
+/* Segmented Control */
+#segmented_control {
+    background-color: ${colors.bg_base};
+    border: ${metrics.border_width} solid ${colors.border};
+    border-radius: ${metrics.radius};
+}
+QPushButton[segment="true"] {
+    background-color: transparent;
+    border: none;
+    border-radius: ${metrics.radius};
+    color: ${texts.text.color};
+    font-family: ${texts.emphasized.family};
+    font-size: ${texts.text.size};
+    font-weight: ${texts.emphasized.weight};
+    padding: ${metrics.spacing_ms} ${metrics.spacing_l};
+}
+QPushButton[segment="true"]:hover {
+    background-color: ${colors.surface_hover};
+}
+QPushButton[segment="true"]:checked {
+    background-color: ${colors.primary_bg};
+    color: ${colors.primary_fg};
+}
