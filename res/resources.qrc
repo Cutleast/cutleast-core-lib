@@ -50,6 +50,7 @@
         <file>styles/info_grid.qss</file>
         <file>styles/inputs.qss</file>
         <file>styles/menu.qss</file>
+        <file>styles/playback_bar.qss</file>
         <file>styles/popup.qss</file>
         <file>styles/progress.qss</file>
         <file>styles/scroll.qss</file>
