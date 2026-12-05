@@ -17,7 +17,7 @@ QToolBar::separator {
 
 QToolBar > QToolButton {
     border-color: transparent;
-    border-radius: ${metrics.radius_l};
+    border-radius: ${metrics.radius_ml};
     padding: ${metrics.spacing_xs};
 }
 

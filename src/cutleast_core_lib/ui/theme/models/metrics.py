@@ -23,6 +23,9 @@ class ThemeMetrics(ThemeModel):
     spacing: QssSizeStr
     """Default spacing value for gaps and padding."""
 
+    spacing_ml: QssSizeStr
+    """Medium-large spacing value for gaps and padding."""
+
     spacing_l: QssSizeStr
     """Large spacing value for sections and spacious padding."""
 
@@ -37,6 +40,9 @@ class ThemeMetrics(ThemeModel):
 
     radius: QssSizeStr
     """Default border radius used by widgets and containers."""
+
+    radius_ml: QssSizeStr
+    """Medium-large border radius used by widgets and containers."""
 
     radius_l: QssSizeStr
     """Large border radius used by larger surfaces and containers."""
