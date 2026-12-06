@@ -4,6 +4,7 @@ Copyright (c) Cutleast
 
 import shutil
 import sys
+from contextlib import chdir
 from pathlib import Path
 from typing import Any, override
 
@@ -57,6 +58,10 @@ class CxFreezeBackend(BuildBackend):
     ) -> Path:
         from cx_Freeze import Executable, setup  # pyrefly: ignore [missing-import]
 
+        main_module = main_module.resolve()
+        if icon_path is not None:
+            icon_path = icon_path.resolve()
+
         outpath: Path = Path.cwd() / f"{main_module.stem}.dist"
         build_options: dict[str, Any] = {
             "replace_paths": [("*", "")],
@@ -98,15 +103,18 @@ class CxFreezeBackend(BuildBackend):
         if "build_exe" not in sys.argv:
             sys.argv.append("build_exe")
 
-        setup(
-            name=metadata.display_name,
-            version=metadata.file_version,
-            description=metadata.display_name,
-            author=metadata.project_author,
-            license=metadata.project_license,
-            options={"build_exe": build_options},
-            executables=executables,
-        )
+        # Run setup() inside the build folder, so that setuptools does not pick up the
+        # project's pyproject.toml and auto-discovers (and bundles) the original sources.
+        with chdir(main_module.parent):
+            setup(
+                name=metadata.display_name,
+                version=metadata.file_version,
+                description=metadata.display_name,
+                author=metadata.project_author,
+                license=metadata.project_license,
+                options={"build_exe": build_options},
+                executables=executables,
+            )
 
         return outpath
 
