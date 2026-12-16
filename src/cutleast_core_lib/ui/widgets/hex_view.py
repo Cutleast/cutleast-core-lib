@@ -8,6 +8,7 @@ from PySide6.QtGui import QColor, QFontDatabase, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import QPlainTextEdit, QTextEdit, QWidget
 
 from ..theme.manager import ThemeManager
+from ..theme.models.theme import Theme
 
 
 class HexView(QPlainTextEdit):
@@ -42,7 +43,17 @@ class HexView(QPlainTextEdit):
         self.setReadOnly(True)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         self.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
-        ThemeManager.get().theme_changed.connect(lambda _: self.__apply_highlight())
+        ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
+
+    def __on_theme_changed(self, _: Theme) -> None:
+        """
+        Updates the colors after the application theme changed.
+
+        Args:
+            _ (Theme): The new theme.
+        """
+
+        self.__apply_highlight()
 
     def setData(self, data: bytes, base_offset: int = 0) -> None:
         """
