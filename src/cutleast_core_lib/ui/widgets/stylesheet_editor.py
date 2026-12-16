@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 from cutleast_core_lib.core.utilities.typing_utils import checked_cast
 
 from ..theme.manager import ThemeManager
+from ..theme.models.theme import Theme
 from ..theme.ui_mode import UiMode
 from ..utilities.icon_provider import IconProvider
 from ..utilities.widget_inspector import WidgetInspector
@@ -97,7 +98,7 @@ class StylesheetEditorWidget(QWidget):
         self.__escape_shortcut.activated.connect(self.__handle_escape)
         self.__ui_mode_dropdown.currentValueChanged.connect(self.__on_ui_mode_changed)
 
-        ThemeManager.get().theme_changed.connect(lambda _: self.__on_theme_changed())
+        ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
 
     def __init_ui(self) -> None:
         self.__vlayout = QVBoxLayout()
@@ -368,9 +369,12 @@ class StylesheetEditorWidget(QWidget):
 
         ThemeManager.get().set_ui_mode(new_ui_mode)
 
-    def __on_theme_changed(self) -> None:
+    def __on_theme_changed(self, _: Theme) -> None:
         """
         Slot for handling the theme change signal from the ThemeManager.
+
+        Args:
+            _ (Theme): The new theme.
         """
 
         self.__ui_mode_dropdown.blockSignals(True)
