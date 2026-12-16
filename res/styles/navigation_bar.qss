@@ -1,0 +1,33 @@
+/*
+ * Copyright (c) Cutleast
+ */
+
+/* Navigation Bar */
+#navigation_bar {
+    background-color: ${colors.bg_base};
+    border: none;
+    border-right: ${metrics.border_width} solid ${colors.border};
+}
+QPushButton[navigation_item="true"] {
+    background-color: transparent;
+    border-color: transparent;
+    color: ${texts.subtitle.color};
+    text-align: left;
+}
+QPushButton[navigation_item="true"][navigation_child="true"] {
+    padding-left: 36px;
+}
+QPushButton[navigation_item="true"]:hover {
+    background-color: ${colors.surface_hover};
+}
+QPushButton[navigation_item="true"]:pressed {
+    background-color: ${colors.surface_pressed};
+}
+QPushButton[navigation_item="true"]:checked {
+    background-color: ${colors.primary_bg};
+    color: ${colors.primary_fg};
+}
+QPushButton[navigation_item="true"]:disabled {
+    background-color: transparent;
+    color: ${texts.secondary.color};
+}
