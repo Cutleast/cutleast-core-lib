@@ -11,6 +11,7 @@ from PySide6.QtGui import QColor, QIcon, QMouseEvent, QPainter, QPaintEvent, QPe
 from PySide6.QtWidgets import QWidget
 
 from ..theme.manager import ThemeManager
+from ..theme.models.theme import Theme
 from .smooth_scroll_area import SmoothScrollArea
 
 
@@ -256,7 +257,17 @@ class TimelineView(SmoothScrollArea):
         self.setObjectName("timeline_view")
         self.setWidget(self.__canvas)
         self.setWidgetResizable(True)
-        ThemeManager.get().theme_changed.connect(lambda _: self.__canvas.update())
+        ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
+
+    def __on_theme_changed(self, _: Theme) -> None:
+        """
+        Updates the colors after the application theme changed.
+
+        Args:
+            _ (Theme): The new theme.
+        """
+
+        self.__canvas.update()
 
     def setTimeline(self, layers: list[Layer], frame_count: int) -> None:
         """
