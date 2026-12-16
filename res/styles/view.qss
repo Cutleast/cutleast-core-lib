@@ -123,3 +123,9 @@ QAbstractItemView::indicator:disabled {
 QAbstractItemView::indicator:checked:disabled {
     background-color: ${colors.surface_disabled};
 }
+
+/* Duration Timeline */
+#duration_timeline {
+    border: ${metrics.border_width} solid ${colors.border};
+    border-radius: ${metrics.radius};
+}
