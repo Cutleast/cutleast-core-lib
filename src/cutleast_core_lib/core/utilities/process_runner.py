@@ -13,6 +13,25 @@ log: logging.Logger = logging.getLogger("ProcessRunner")
 MAX_ERROR_OUTPUT_LENGTH: int = 4_000
 
 
+def _get_creation_flags(live_output: bool) -> int:
+    """
+    Gets the process creation flags for the current platform.
+
+    Args:
+        live_output (bool): Whether the process output is shown in realtime.
+
+    Returns:
+        int:
+            `CREATE_NO_WINDOW` on Windows if the output is not shown in realtime to
+            prevent console windows from popping up, otherwise `0`.
+    """
+
+    if sys.platform == "win32" and not live_output:
+        return subprocess.CREATE_NO_WINDOW
+
+    return 0
+
+
 def run_process(
     command: list[str], live_output: bool = False, cwd: Optional[Path] = None
 ) -> None:
@@ -31,20 +50,18 @@ def run_process(
     """
 
     output: str = ""
-
     with subprocess.Popen(
         command,
-        shell=True,
-        stdin=subprocess.PIPE,
+        stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE if not live_output else sys.stdout,
         stderr=subprocess.PIPE if not live_output else sys.stderr,
         cwd=cwd,
         text=True,
         encoding="utf8",
         errors="ignore",
+        creationflags=_get_creation_flags(live_output),
     ) as process:
-        if process.stderr is not None:
-            output = process.stderr.read()
+        _, output = process.communicate()
 
     if process.returncode:
         executable_name: str = Path(command[0]).name if command else "<unknown>"
