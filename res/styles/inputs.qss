@@ -162,3 +162,21 @@ LineNumberTextEdit > #line_number_area {
     background-color: transparent;
     border-right: ${metrics.border_width} solid ${colors.border};
 }
+
+/* Suggestions of line edits */
+#suggestion_popup {
+    background-color: ${colors.surface};
+    border: ${metrics.border_width} solid ${colors.border};
+    border-radius: ${metrics.radius};
+    color: ${texts.text.color};
+    padding: ${metrics.spacing_xs};
+}
+#suggestion_popup::item {
+    border-radius: ${metrics.radius_ms};
+    color: ${texts.text.color};
+    padding: ${metrics.spacing_ms} ${metrics.spacing};
+}
+#suggestion_popup::item:hover,
+#suggestion_popup::item:selected {
+    background-color: ${colors.surface_hover};
+}
