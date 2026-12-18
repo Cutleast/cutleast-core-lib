@@ -29,23 +29,9 @@ class AlertButton(QPushButton):
         self.__update_icon()
 
     def __on_alerts_changed(self, _: Alert) -> None:
-        """
-        Updates the button after an alert was added or removed.
-
-        Args:
-            _ (Alert): The added or removed alert.
-        """
-
         self.__update_icon()
 
     def __on_theme_changed(self, _: Theme) -> None:
-        """
-        Updates the colors after the application theme changed.
-
-        Args:
-            _ (Theme): The new theme.
-        """
-
         self.__update_icon()
 
     def __update_icon(self) -> None:

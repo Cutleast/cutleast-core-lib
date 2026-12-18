@@ -354,23 +354,9 @@ class StylesheetEditorWidget(QWidget):
             self.__text_edit.setFocus()
 
     def __on_ui_mode_changed(self, new_ui_mode: UiMode) -> None:
-        """
-        Slot for handling the UI mode change signal from the dropdown.
-
-        Args:
-            new_ui_mode (UiMode): The new UI mode.
-        """
-
         ThemeManager.get().set_ui_mode(new_ui_mode)
 
     def __on_theme_changed(self, _: Theme) -> None:
-        """
-        Slot for handling the theme change signal from the ThemeManager.
-
-        Args:
-            _ (Theme): The new theme.
-        """
-
         self.__ui_mode_dropdown.blockSignals(True)
         self.__ui_mode_dropdown.setCurrentValue(ThemeManager.get().ui_mode)
         self.__ui_mode_dropdown.blockSignals(False)
@@ -395,12 +381,5 @@ class StylesheetEditorWidget(QWidget):
 
     @override
     def closeEvent(self, event: QCloseEvent) -> None:
-        """
-        Stops active widget inspection before closing the editor.
-
-        Args:
-            event (QCloseEvent): Close event to process.
-        """
-
         self.__inspector.stop()
         super().closeEvent(event)
