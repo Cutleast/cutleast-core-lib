@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
 from cutleast_core_lib.core.utilities.typing_utils import checked_cast
 
 from ..theme.manager import ThemeManager
+from ..theme.models.theme import Theme
 from ..theme.ui_mode import UiMode
 from ..utilities.icon_provider import IconProvider
 from ..utilities.widget_inspector import WidgetInspector
@@ -92,7 +93,7 @@ class StylesheetEditorWidget(QWidget):
         self.__escape_shortcut.activated.connect(self.__handle_escape)
         self.__ui_mode_dropdown.currentValueChanged.connect(self.__on_ui_mode_changed)
 
-        ThemeManager.get().theme_changed.connect(lambda _: self.__on_theme_changed())
+        ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
 
     def __init_ui(self) -> None:
         self.__vlayout = QVBoxLayout()
@@ -353,20 +354,9 @@ class StylesheetEditorWidget(QWidget):
             self.__text_edit.setFocus()
 
     def __on_ui_mode_changed(self, new_ui_mode: UiMode) -> None:
-        """
-        Slot for handling the UI mode change signal from the dropdown.
-
-        Args:
-            new_ui_mode (UiMode): The new UI mode.
-        """
-
         ThemeManager.get().set_ui_mode(new_ui_mode)
 
-    def __on_theme_changed(self) -> None:
-        """
-        Slot for handling the theme change signal from the ThemeManager.
-        """
-
+    def __on_theme_changed(self, _: Theme) -> None:
         self.__ui_mode_dropdown.blockSignals(True)
         self.__ui_mode_dropdown.setCurrentValue(ThemeManager.get().ui_mode)
         self.__ui_mode_dropdown.blockSignals(False)
@@ -391,12 +381,5 @@ class StylesheetEditorWidget(QWidget):
 
     @override
     def closeEvent(self, event: QCloseEvent) -> None:
-        """
-        Stops active widget inspection before closing the editor.
-
-        Args:
-            event (QCloseEvent): Close event to process.
-        """
-
         self.__inspector.stop()
         super().closeEvent(event)

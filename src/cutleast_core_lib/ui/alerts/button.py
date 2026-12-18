@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QPushButton
 from cutleast_core_lib.core.alerts.alert import Alert
 from cutleast_core_lib.core.alerts.manager import AlertManager
 from cutleast_core_lib.ui.theme.manager import ThemeManager
+from cutleast_core_lib.ui.theme.models.theme import Theme
 from cutleast_core_lib.ui.utilities.icon_provider import IconProvider
 
 
@@ -21,10 +22,16 @@ class AlertButton(QPushButton):
     def __init__(self) -> None:
         super().__init__()
 
-        AlertManager.get().alert_added.connect(lambda _: self.__update_icon())
-        AlertManager.get().alert_removed.connect(lambda _: self.__update_icon())
-        ThemeManager.get().theme_changed.connect(lambda _: self.__update_icon())
+        AlertManager.get().alert_added.connect(self.__on_alerts_changed)
+        AlertManager.get().alert_removed.connect(self.__on_alerts_changed)
+        ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
 
+        self.__update_icon()
+
+    def __on_alerts_changed(self, _: Alert) -> None:
+        self.__update_icon()
+
+    def __on_theme_changed(self, _: Theme) -> None:
         self.__update_icon()
 
     def __update_icon(self) -> None:
