@@ -5,7 +5,13 @@ Copyright (c) Cutleast
 from typing import override
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QLabel, QPushButton
+from PySide6.QtWidgets import (
+    QApplication,
+    QLabel,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from cutleast_core_lib.ui.widgets.animated_tab_bar import AnimatedTabBar
 from cutleast_core_lib.ui.widgets.stacked_widget import StackedWidget
@@ -58,10 +64,14 @@ class TabsDemo(Demo):
         stacked_widget = StackedWidget(orientation=Qt.Orientation.Horizontal)
         stacked_widget.setFixedHeight(80)
         for title in titles:
+            # A label is transparent, so the pages would overlap during the transition.
+            page = QWidget()
+            vlayout = QVBoxLayout(page)
             label = QLabel(title)
             label.setProperty("title", True)
             label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            stacked_widget.addWidget(label)
+            vlayout.addWidget(label)
+            stacked_widget.addWidget(page)
 
         previous_button = QPushButton(self.tr("Previous"))
         previous_button.clicked.connect(stacked_widget.slideInPrev)
