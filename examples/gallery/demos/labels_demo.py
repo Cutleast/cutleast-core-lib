@@ -9,7 +9,6 @@ from PySide6.QtWidgets import QApplication, QLabel
 from cutleast_core_lib.ui.widgets.collapsible_label import CollapsibleLabel
 from cutleast_core_lib.ui.widgets.elided_label import ElidedLabel
 from cutleast_core_lib.ui.widgets.help_label import HelpLabel
-from cutleast_core_lib.ui.widgets.lcd_number import LCDNumber
 
 from .demo import Demo
 
@@ -74,11 +73,6 @@ class LabelsDemo(Demo):
         self._add_section("CollapsibleLabel", collapsible_label)
 
         self._add_section("HelpLabel", HelpLabel(self.tr("This explains a setting.")))
-
-        lcd_number = LCDNumber()
-        lcd_number.setFixedHeight(48)
-        lcd_number.display(1234)
-        self._add_section("LCDNumber", lcd_number)
 
     @staticmethod
     def __create_label(text: str, property_name: str, value: str | bool) -> QLabel:
