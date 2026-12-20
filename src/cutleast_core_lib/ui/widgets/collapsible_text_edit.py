@@ -44,6 +44,7 @@ class CollapsibleTextEdit(QPlainTextEdit):
 
     def __init_ui(self) -> None:
         self.__toggle_button = IconButton()
+        self.__toggle_button.setParent(self)
         self.__toggle_icon = IconProvider.bind_custom_icon(
             self.__toggle_button,
             self.__toggle_button.setIcon,
