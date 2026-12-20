@@ -3,6 +3,7 @@ Copyright (c) Cutleast
 """
 
 import logging
+import os
 import platform
 import time
 from abc import abstractmethod
@@ -89,6 +90,8 @@ class BaseApp(QApplication, AbstractBase):
             args (Namespace): Parsed commandline arguments passed to the application.
         """
 
+        BaseApp.__enable_opengl_composition()
+
         super().__init__()
 
         self.args = args
@@ -96,6 +99,20 @@ class BaseApp(QApplication, AbstractBase):
         self.alert_manager = AlertManager()
 
         self._init()
+
+    @staticmethod
+    def __enable_opengl_composition() -> None:
+        """
+        Makes every window use OpenGL composition from the start. The transition overlay
+        of the `StackedWidget` is a `QOpenGLWidget`, and the first one that is shown
+        otherwise makes Qt recreate the native windows, which visibly reopens them.
+
+        This has to be called before the first window is created. Existing values are
+        kept, so that they can still be overridden from outside for debugging.
+        """
+
+        os.environ.setdefault("QT_WIDGETS_RHI", "1")
+        os.environ.setdefault("QT_WIDGETS_RHI_BACKEND", "opengl")
 
     @abstractmethod
     def _init(self) -> None:
