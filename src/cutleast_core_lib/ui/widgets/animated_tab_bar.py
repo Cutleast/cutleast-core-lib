@@ -156,6 +156,7 @@ class AnimatedTabBar(QTabBar):
 
         self.setMovable(True)
         self.setAcceptDrops(True)
+        self.setDrawBase(False)
 
         self.__animation = QVariantAnimation(self)
         self.__animation.setDuration(duration)
