@@ -8,7 +8,6 @@ from demo_loader import load_demos
 from demos.demo import Demo
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QCloseEvent, QColor
-from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -49,7 +48,6 @@ class GalleryWindow(ExtendedMainWindow):
     __ui_mode_dropdown: EnumDropdown[UiMode]
     __accent_color_edit: ColorLineEdit
     __pages: QStackedWidget
-    __composition_widget: QOpenGLWidget
 
     @override
     def __init__(self) -> None:
@@ -90,8 +88,6 @@ class GalleryWindow(ExtendedMainWindow):
         self.__pages = QStackedWidget()
         hlayout.addWidget(self.__pages, stretch=1)
 
-        self.__init_composition_widget()
-
     def __init_sidebar(self, sidebar: QWidget) -> None:
         """
         Initializes the list of the demos and the theme settings.
@@ -118,17 +114,6 @@ class GalleryWindow(ExtendedMainWindow):
         self.__accent_color_edit = ColorLineEdit(GalleryWindow.ACCENT_COLORS)
         self.__accent_color_edit.setText(GalleryWindow.ACCENT_COLORS[0])
         vlayout.addWidget(self.__accent_color_edit)
-
-    def __init_composition_widget(self) -> None:
-        """
-        Adds a hidden OpenGL widget, so the window uses OpenGL from the start. Otherwise,
-        Qt recreates the native window as soon as a demo with an OpenGL widget is shown,
-        e.g. the transition overlay of the `StackedWidget`.
-        """
-
-        self.__composition_widget = QOpenGLWidget(self)
-        self.__composition_widget.setGeometry(0, 0, 1, 1)
-        self.__composition_widget.hide()
 
     def __on_search_changed(self, text: str, case_sensitive: bool) -> None:
         """

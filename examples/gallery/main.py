@@ -2,6 +2,7 @@
 Copyright (c) Cutleast
 """
 
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -20,6 +21,12 @@ def main() -> None:
     """
     Runs the gallery.
     """
+
+    # Same as in `BaseApp`: Without OpenGL composition from the start, Qt recreates the
+    # native windows as soon as the first OpenGL widget is shown, e.g. the transition
+    # overlay of the `StackedWidget`.
+    os.environ.setdefault("QT_WIDGETS_RHI", "1")
+    os.environ.setdefault("QT_WIDGETS_RHI_BACKEND", "opengl")
 
     app = QApplication(sys.argv)
     app.setApplicationName("Core Lib Gallery")
