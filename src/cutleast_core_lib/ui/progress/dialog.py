@@ -215,6 +215,8 @@ class ProgressDialog(ProgressDisplay, QDialog, Generic[T]):
 
         result: T | Exception = self.__thread.get_result()
 
+        self.deleteLater()
+
         if isinstance(result, Exception):
             raise result
 
