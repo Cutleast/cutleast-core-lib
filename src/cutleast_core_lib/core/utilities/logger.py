@@ -2,6 +2,7 @@
 Copyright (c) Cutleast
 """
 
+import faulthandler
 import logging
 import os
 import re
@@ -77,6 +78,11 @@ class Logger(logging.Logger, Singleton):
         self.__log_file_path = log_file
         self.__log_file = log_file.open("a", encoding="utf8")
 
+        # Native crashes (e.g. access violations in Qt) bypass Python's exception
+        # handling and would otherwise leave no trace in the log. The file must stay
+        # open as long as the fault handler is enabled, as it only keeps its descriptor.
+        faulthandler.enable(file=self.__log_file)
+
         self.__root_logger = logging.getLogger()
         formatter = logging.Formatter(fmt, date_fmt)
         self.__log_handler = logging.StreamHandler(self)
@@ -151,6 +157,7 @@ class Logger(logging.Logger, Singleton):
     def close(self) -> None:  # noqa: D102
         sys.stdout = self.__stdout
         sys.stderr = self.__stderr
+        faulthandler.disable()
         self.__log_file.close()
 
     def write(self, string: str) -> None:
@@ -181,7 +188,10 @@ class Logger(logging.Logger, Singleton):
         self.__log_file.flush()
 
     def fileno(self) -> int:  # noqa: D102
-        return (self.__stdout or sys.stdout).fileno()
+        if self.__stdout is not None:
+            return self.__stdout.fileno()
+
+        return self.__log_file.fileno()
 
     def get_content(self) -> str:
         """
