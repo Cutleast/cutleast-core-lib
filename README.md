@@ -31,6 +31,13 @@ from cutleast_core_lib.core.utilities.scale import scale_value
 print(scale_value(1253656678)) # '1.17 GB'
 ```
 
+## Gallery
+
+The gallery in [examples/gallery](./examples/gallery) shows all widgets in both UI modes and with any accent color. Run this from the project's root folder to start it:
+`uv run --all-extras examples/gallery/main.py`
+
+To add a page, create a module with a subclass of `Demo` in [examples/gallery/demos](./examples/gallery/demos). It is found automatically.
+
 ## How to use the `builder`-package for building standalone executables
 
 An example build script in the using project could look like this:
