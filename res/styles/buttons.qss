@@ -11,7 +11,7 @@ QAbstractButton {
 }
 QAbstractButton,
 QAbstractButton > QLabel {
-    font-family: ${texts.subtitle.family};
+    font-family: ${texts.emphasized.family};
     font-weight: ${texts.subtitle.weight};
 }
 QAbstractButton > QLabel {
