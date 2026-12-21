@@ -163,6 +163,12 @@ LineNumberTextEdit > #line_number_area {
     border-right: ${metrics.border_width} solid ${colors.border};
 }
 
+/* Hex dump */
+HexView {
+    font-family: '${texts.monospace.family}';
+    font-size: ${texts.monospace.size};
+}
+
 /* Suggestions of line edits */
 #suggestion_popup {
     background-color: ${colors.surface};

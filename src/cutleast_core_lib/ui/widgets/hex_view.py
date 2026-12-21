@@ -4,7 +4,7 @@ Copyright (c) Cutleast
 
 from typing import Optional
 
-from PySide6.QtGui import QColor, QFontDatabase, QTextCharFormat, QTextCursor
+from PySide6.QtGui import QColor, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import QPlainTextEdit, QTextEdit, QWidget
 
 from ..theme.manager import ThemeManager
@@ -42,7 +42,6 @@ class HexView(QPlainTextEdit):
         self.setObjectName("hex_view")
         self.setReadOnly(True)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
-        self.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
         ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
 
     def __on_theme_changed(self, _: Theme) -> None:
