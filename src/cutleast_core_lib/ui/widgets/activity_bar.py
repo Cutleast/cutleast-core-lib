@@ -2,9 +2,11 @@
 Copyright (c) Cutleast
 """
 
+from collections.abc import Callable
 from typing import Optional
 
 from PySide6.QtCore import QSize, Qt, Signal
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QButtonGroup, QToolButton, QVBoxLayout, QWidget
 
 from ..utilities.icon_provider import IconProvider
@@ -18,6 +20,11 @@ class ActivityBar(QWidget):
 
     Styled through the `activity_bar` object name and the `activity_item` and
     `activity_action` properties.
+
+    Icons are given as the name of a qtawesome icon, which the bar colors to match
+    the theme, or as a function that creates the icon, e.g.
+    `lambda: IconProvider.get_icon("my_icon")`. The function is called again after
+    each theme change.
     """
 
     ICON_SIZE: int = 24
@@ -74,12 +81,15 @@ class ActivityBar(QWidget):
         self.__actions_layout.setSpacing(4)
         self.__vlayout.addLayout(self.__actions_layout)
 
-    def addItem(self, icon_name: str, text: str, tool_tip: str = "") -> int:
+    def addItem(
+        self, icon: str | Callable[[], QIcon], text: str, tool_tip: str = ""
+    ) -> int:
         """
         Adds an item for a view.
 
         Args:
-            icon_name (str): Name of a qtawesome icon, e.g. `mdi6.file-tree`.
+            icon (str | Callable[[], QIcon]): Name of a qtawesome icon, e.g.
+                `mdi6.file-tree`, or a function that creates the icon.
             text (str): Short label below the icon.
             tool_tip (str, optional): Tool tip; defaults to the label.
 
@@ -95,14 +105,7 @@ class ActivityBar(QWidget):
         button.setAutoRaise(True)
         button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         button.setIconSize(QSize(ActivityBar.ICON_SIZE, ActivityBar.ICON_SIZE))
-        IconProvider.bind_qta_icon(
-            button,
-            button.setIcon,
-            icon_name,
-            color=IconProvider.Color.Secondary,
-            color_active=IconProvider.Color.Text,
-            color_on=IconProvider.Color.Primary,
-        )
+        ActivityBar.__bind_icon(button, icon)
 
         index: int = len(self.__items)
         self.__group.addButton(button, index)
@@ -113,13 +116,16 @@ class ActivityBar(QWidget):
 
         return index
 
-    def addActionButton(self, icon_name: str, tool_tip: str) -> QToolButton:
+    def addActionButton(
+        self, icon: str | Callable[[], QIcon], tool_tip: str
+    ) -> QToolButton:
         """
         Adds an action button to the bottom of the bar, e.g. notifications or
         settings.
 
         Args:
-            icon_name (str): Name of a qtawesome icon.
+            icon (str | Callable[[], QIcon]): Name of a qtawesome icon or a function
+                that creates the icon.
             tool_tip (str): Tool tip of the button.
 
         Returns:
@@ -131,16 +137,33 @@ class ActivityBar(QWidget):
         button.setToolTip(tool_tip)
         button.setAutoRaise(True)
         button.setIconSize(QSize(ActivityBar.ICON_SIZE, ActivityBar.ICON_SIZE))
-        IconProvider.bind_qta_icon(
-            button,
-            button.setIcon,
-            icon_name,
-            color=IconProvider.Color.Secondary,
-            color_active=IconProvider.Color.Text,
-        )
+        ActivityBar.__bind_icon(button, icon)
         self.__actions_layout.addWidget(button, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         return button
+
+    @staticmethod
+    def __bind_icon(button: QToolButton, icon: str | Callable[[], QIcon]) -> None:
+        """
+        Keeps the icon of a button updated with the current theme.
+
+        Args:
+            button (QToolButton): The button.
+            icon (str | Callable[[], QIcon]): Name of a qtawesome icon or a function
+                that creates the icon.
+        """
+
+        if isinstance(icon, str):
+            IconProvider.bind_qta_icon(
+                button,
+                button.setIcon,
+                icon,
+                color=IconProvider.Color.Secondary,
+                color_active=IconProvider.Color.Text,
+                color_on=IconProvider.Color.Primary,
+            )
+        else:
+            IconProvider.bind_custom_icon(button, button.setIcon, icon)
 
     def count(self) -> int:
         """
