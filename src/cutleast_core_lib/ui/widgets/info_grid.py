@@ -75,6 +75,7 @@ class InfoGrid(QWidget):
         value_widget.setTextInteractionFlags(
             Qt.TextInteractionFlag.TextSelectableByMouse
         )
+        value_widget.setCursor(Qt.CursorShape.IBeamCursor)
 
         if self.__stacked:
             self.__grid.addWidget(label_widget, self.__rows, 0, 1, 2)
