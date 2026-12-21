@@ -20,7 +20,8 @@ class TimelineView(SmoothScrollArea):
     Timeline of layers over frames, like the timeline of animation tools: a ruler
     with frame numbers, one row per layer with its spans (a dot marks the first
     frame of each span) and markers (e.g. frame scripts), and a playhead at the
-    current frame. Clicking selects a frame and a layer.
+    current frame. Clicking selects a frame and a layer; dragging with the left mouse
+    button moves the playhead.
     """
 
     class Layer:
@@ -83,6 +84,9 @@ class TimelineView(SmoothScrollArea):
         view: TimelineView
         """The owning view."""
 
+        dragging: bool
+        """Whether the user is dragging the playhead."""
+
         def __init__(self, view: TimelineView) -> None:
             """
             Args:
@@ -92,6 +96,7 @@ class TimelineView(SmoothScrollArea):
             super().__init__()
 
             self.view = view
+            self.dragging = False
 
         @override
         def sizeHint(self) -> QSize:
@@ -138,6 +143,25 @@ class TimelineView(SmoothScrollArea):
             if frame >= 0:
                 self.view.setCurrentFrame(frame)
                 self.view.frameClicked.emit(frame)
+                self.dragging = event.button() == Qt.MouseButton.LeftButton
+
+        @override
+        def mouseMoveEvent(self, event: QMouseEvent) -> None:
+            if not self.dragging or self.view.frameCount() == 0:
+                return
+
+            x: int = max(event.position().toPoint().x(), self.NAME_WIDTH)
+            frame: int = min(
+                (x - self.NAME_WIDTH) // self.FRAME_WIDTH, self.view.frameCount() - 1
+            )
+            if frame != self.view.currentFrame():
+                self.view.setCurrentFrame(frame)
+                self.view.frameClicked.emit(frame)
+
+        @override
+        def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+            if event.button() == Qt.MouseButton.LeftButton:
+                self.dragging = False
 
         @override
         def paintEvent(self, event: QPaintEvent) -> None:
@@ -221,7 +245,7 @@ class TimelineView(SmoothScrollArea):
 
     frameClicked = Signal(int)
     """
-    Signal emitted when the user clicks a frame.
+    Signal emitted when the user clicks a frame or drags the playhead to it.
 
     Args:
         int: Index of the frame.
