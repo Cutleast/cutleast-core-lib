@@ -233,6 +233,8 @@ class IconProvider(SingletonQObject):
             color_active=theme.resolve(color_active),
             color_selected=theme.resolve(color_selected),
             color_on=theme.resolve(color_on),
+            # Checked icons keep their color under the mouse.
+            color_on_active=theme.resolve(color_on),
             scale_factor=scale_factor,
         )
 
