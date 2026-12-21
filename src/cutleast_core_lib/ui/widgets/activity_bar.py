@@ -95,7 +95,6 @@ class ActivityBar(QWidget):
         button.setAutoRaise(True)
         button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
         button.setIconSize(QSize(ActivityBar.ICON_SIZE, ActivityBar.ICON_SIZE))
-        button.setCursor(Qt.CursorShape.PointingHandCursor)
         IconProvider.bind_qta_icon(
             button,
             button.setIcon,
@@ -132,7 +131,6 @@ class ActivityBar(QWidget):
         button.setToolTip(tool_tip)
         button.setAutoRaise(True)
         button.setIconSize(QSize(ActivityBar.ICON_SIZE, ActivityBar.ICON_SIZE))
-        button.setCursor(Qt.CursorShape.PointingHandCursor)
         IconProvider.bind_qta_icon(
             button,
             button.setIcon,

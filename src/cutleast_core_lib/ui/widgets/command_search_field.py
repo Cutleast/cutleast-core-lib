@@ -50,7 +50,6 @@ class CommandSearchField(QPushButton):
         """
 
         self.setObjectName("command_search_field")
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
 
         hlayout = QHBoxLayout(self)
         hlayout.setContentsMargins(10, 0, 4, 0)

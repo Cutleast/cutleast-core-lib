@@ -4,7 +4,7 @@ Copyright (c) Cutleast
 
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QPushButton, QWidget
 
 
@@ -66,7 +66,6 @@ class ChipBar(QWidget):
         chip = QPushButton()
         chip.setProperty("chip", True)
         chip.setCheckable(True)
-        chip.setCursor(Qt.CursorShape.PointingHandCursor)
         index: int = len(self.__chips)
         self.__group.addButton(chip, index)
         self.__hlayout.insertWidget(index, chip)

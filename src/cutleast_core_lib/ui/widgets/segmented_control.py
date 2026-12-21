@@ -69,7 +69,6 @@ class SegmentedControl(QWidget):
         segment = QPushButton(text)
         segment.setProperty("segment", True)
         segment.setCheckable(True)
-        segment.setCursor(Qt.CursorShape.PointingHandCursor)
         index: int = len(self.__segments)
         self.__group.addButton(segment, index)
         layout = self.layout()
