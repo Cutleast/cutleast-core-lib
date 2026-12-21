@@ -3,7 +3,7 @@
  */
 
 /* Segmented Control */
-#segmented_control {
+SegmentedControl {
     background-color: ${colors.bg_base};
     border: ${metrics.border_width} solid ${colors.border};
     border-radius: ${metrics.radius};

@@ -16,7 +16,7 @@ class PlaybackBar(QWidget):
     next buttons, a frame slider and a status text such as "Frame 12 / 36 · 30 fps".
     Playback loops at the frame rate.
 
-    Styled through the `playback_bar` object name.
+    Styled through the `PlaybackBar` class name.
     """
 
     frameChanged = Signal(int)
@@ -46,7 +46,6 @@ class PlaybackBar(QWidget):
         self.__frame_rate = 24.0
         self.__timer = QTimer(self)
         self.__timer.timeout.connect(self.__advance)
-        self.setObjectName("playback_bar")
         self.__init_ui()
 
     def __init_ui(self) -> None:

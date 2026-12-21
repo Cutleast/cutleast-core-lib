@@ -17,7 +17,7 @@ class CommandSearchField(QPushButton):
     search icon, a centered text (e.g. the window title) and a shortcut hint. It
     behaves like a button; connect `clicked` to open a command palette.
 
-    Styled through the `command_search_field` object name and the
+    Styled through the `CommandSearchField` class name and the
     `command_search_shortcut` property of the hint.
     """
 
@@ -48,8 +48,6 @@ class CommandSearchField(QPushButton):
         """
         Initializes the user interface.
         """
-
-        self.setObjectName("command_search_field")
 
         hlayout = QHBoxLayout(self)
         hlayout.setContentsMargins(10, 0, 4, 0)

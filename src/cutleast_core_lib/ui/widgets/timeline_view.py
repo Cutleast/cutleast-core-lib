@@ -278,7 +278,6 @@ class TimelineView(SmoothScrollArea):
         self.__current_frame = -1
         self.__current_layer = -1
         self.__canvas = TimelineView._Canvas(self)
-        self.setObjectName("timeline_view")
         self.setWidget(self.__canvas)
         self.setWidgetResizable(True)
         ThemeManager.get().theme_changed.connect(self.__on_theme_changed)

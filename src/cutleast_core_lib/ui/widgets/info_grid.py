@@ -14,7 +14,7 @@ class InfoGrid(QWidget):
     Labels are secondary text; values are selectable and may be monospace or
     accented. In stacked mode each label is shown above its value.
 
-    Styled through the `info_grid` object name and the `info_label`, `info_value`,
+    Styled through the `InfoGrid` class name and the `info_label`, `info_value`,
     `monospace` and `accent` properties.
     """
 
@@ -34,7 +34,6 @@ class InfoGrid(QWidget):
 
         self.__stacked = stacked
         self.__rows = 0
-        self.setObjectName("info_grid")
 
         vlayout = QVBoxLayout(self)
         vlayout.setContentsMargins(0, 0, 0, 0)

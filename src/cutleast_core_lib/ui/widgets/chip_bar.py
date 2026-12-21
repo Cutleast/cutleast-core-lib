@@ -13,7 +13,7 @@ class ChipBar(QWidget):
     Row of exclusive filter chips with optional counts, e.g. "All 1284",
     "Conflicts 37".
 
-    Styled through the `chip_bar` object name and the `chip` property of the chips.
+    Styled through the `ChipBar` class name and the `chip` property of the chips.
     """
 
     currentChanged = Signal(int)
@@ -39,7 +39,6 @@ class ChipBar(QWidget):
 
         self.__chips = []
         self.__texts = []
-        self.setObjectName("chip_bar")
 
         self.__hlayout = QHBoxLayout(self)
         self.__hlayout.setContentsMargins(0, 0, 0, 0)

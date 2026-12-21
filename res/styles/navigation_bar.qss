@@ -3,7 +3,7 @@
  */
 
 /* Navigation Bar */
-#navigation_bar {
+NavigationBar {
     background-color: ${colors.bg_base};
     border: none;
     border-right: ${metrics.border_width} solid ${colors.border};

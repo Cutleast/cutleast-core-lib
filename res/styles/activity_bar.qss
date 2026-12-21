@@ -3,7 +3,7 @@
  */
 
 /* Activity Bar */
-#activity_bar {
+ActivityBar {
     background-color: ${colors.bg_base};
     border: none;
 }

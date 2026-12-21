@@ -16,7 +16,7 @@ class HexView(QPlainTextEdit):
     Read-only hex dump with offsets, bytes and printable characters; a byte range
     can be highlighted in the accent color, e.g. the selected field.
 
-    Styled through the `hex_view` object name.
+    Styled through the `HexView` class name.
     """
 
     __data: bytes
@@ -39,7 +39,6 @@ class HexView(QPlainTextEdit):
         self.__base_offset = 0
         self.__bytes_per_line = bytes_per_line
         self.__highlight = None
-        self.setObjectName("hex_view")
         self.setReadOnly(True)
         self.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         ThemeManager.get().theme_changed.connect(self.__on_theme_changed)

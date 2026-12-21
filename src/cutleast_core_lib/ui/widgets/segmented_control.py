@@ -14,7 +14,7 @@ class SegmentedControl(QWidget):
     Group of mutually exclusive options in one framed row, e.g. "MO2 | Vortex |
     Folder | Archive" or "AS2 | P-code | Side by side".
 
-    Styled through the `segmented_control` object name and the `segment` property
+    Styled through the `SegmentedControl` class name and the `segment` property
     of the options.
     """
 
@@ -41,7 +41,6 @@ class SegmentedControl(QWidget):
         super().__init__(parent)
 
         self.__segments = []
-        self.setObjectName("segmented_control")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         hlayout = QHBoxLayout(self)

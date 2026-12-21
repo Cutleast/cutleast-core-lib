@@ -33,7 +33,7 @@ class DurationTimeline(QAbstractScrollArea):
 
     Ctrl + mouse wheel zooms. By default, the whole time fits into the view.
 
-    The frame is styled through the `duration_timeline` object name. Other colors come
+    The frame is styled through the `DurationTimeline` class name. Other colors come
     from the theme.
     """
 
@@ -112,7 +112,6 @@ class DurationTimeline(QAbstractScrollArea):
         self.__hovered_row = -1
         self.__scale = None
 
-        self.setObjectName("duration_timeline")
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.viewport().setMouseTracking(True)
         self.verticalScrollBar().setSingleStep(DurationTimeline.ROW_HEIGHT)

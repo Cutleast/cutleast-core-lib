@@ -125,7 +125,7 @@ QAbstractItemView::indicator:checked:disabled {
 }
 
 /* Duration Timeline */
-#duration_timeline {
+DurationTimeline {
     border: ${metrics.border_width} solid ${colors.border};
     border-radius: ${metrics.radius};
 }

@@ -19,7 +19,7 @@ class NavigationBar(QWidget):
     application: items with an icon and a label, expandable groups of items and action
     buttons at the bottom.
 
-    Styled through the `navigation_bar` object name and the `navigation_item` and
+    Styled through the `NavigationBar` class name and the `navigation_item` and
     `navigation_child` properties.
     """
 
@@ -195,7 +195,6 @@ class NavigationBar(QWidget):
         Initializes the user interface.
         """
 
-        self.setObjectName("navigation_bar")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(NavigationBar.WIDTH)
 

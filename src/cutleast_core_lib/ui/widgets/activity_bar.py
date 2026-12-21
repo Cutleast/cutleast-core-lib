@@ -18,7 +18,7 @@ class ActivityBar(QWidget):
     application, like the activity bar of VS Code: one checkable item per view with
     an icon and a short label, and optional action buttons at the bottom.
 
-    Styled through the `activity_bar` object name and the `activity_item` and
+    Styled through the `ActivityBar` class name and the `activity_item` and
     `activity_action` properties.
 
     Icons are given as the name of a qtawesome icon, which the bar colors to match
@@ -64,7 +64,6 @@ class ActivityBar(QWidget):
         Initializes the user interface.
         """
 
-        self.setObjectName("activity_bar")
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFixedWidth(ActivityBar.WIDTH)
 

@@ -27,27 +27,29 @@ class ThemeManager(SingletonQObject):
 
     CORE_RES_QSS_FILES: list[str] = [
         ":/core-lib/styles/base.qss",
-        ":/core-lib/styles/chip_bar.qss",
-        ":/core-lib/styles/command_search_field.qss",
         ":/core-lib/styles/common.qss",
-        ":/core-lib/styles/activity_bar.qss",
         ":/core-lib/styles/area.qss",
         ":/core-lib/styles/buttons.qss",
-        ":/core-lib/styles/info_grid.qss",
         ":/core-lib/styles/inputs.qss",
-        ":/core-lib/styles/navigation_bar.qss",
         ":/core-lib/styles/menu.qss",
-        ":/core-lib/styles/playback_bar.qss",
         ":/core-lib/styles/popup.qss",
         ":/core-lib/styles/progress.qss",
         ":/core-lib/styles/scroll.qss",
-        ":/core-lib/styles/segmented_control.qss",
         ":/core-lib/styles/slider.qss",
         ":/core-lib/styles/splitter.qss",
         ":/core-lib/styles/statusbar.qss",
         ":/core-lib/styles/tab.qss",
         ":/core-lib/styles/toolbar.qss",
         ":/core-lib/styles/view.qss",
+        # Styles of single widgets come last, so that they override the general
+        # styles of their base classes.
+        ":/core-lib/styles/activity_bar.qss",
+        ":/core-lib/styles/chip_bar.qss",
+        ":/core-lib/styles/command_search_field.qss",
+        ":/core-lib/styles/info_grid.qss",
+        ":/core-lib/styles/navigation_bar.qss",
+        ":/core-lib/styles/playback_bar.qss",
+        ":/core-lib/styles/segmented_control.qss",
     ]
     """The QSS files from the core resources."""
 

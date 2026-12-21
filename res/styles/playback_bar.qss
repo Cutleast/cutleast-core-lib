@@ -3,18 +3,18 @@
  */
 
 /* Playback Bar */
-#playback_bar {
+PlaybackBar {
     background-color: transparent;
 }
-#playback_bar QToolButton {
+PlaybackBar QToolButton {
     background-color: transparent;
     border: none;
     border-radius: ${metrics.radius};
     padding: ${metrics.spacing_xs};
 }
-#playback_bar QToolButton:hover {
+PlaybackBar QToolButton:hover {
     background-color: ${colors.surface_hover};
 }
-#playback_bar QLabel {
+PlaybackBar QLabel {
     color: ${texts.text.color};
 }
