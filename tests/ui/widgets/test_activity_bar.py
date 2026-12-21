@@ -4,7 +4,7 @@ Copyright (c) Cutleast
 
 import pytest
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QToolButton
+from PySide6.QtWidgets import QApplication, QToolButton
 from pytestqt.qtbot import QtBot
 
 from cutleast_core_lib.test.base_test import BaseTest
@@ -70,3 +70,19 @@ class TestActivityBar(BaseTest):
 
         # then
         assert len(calls) == 4
+
+    def test_action_button_fits_into_bar(self, widget: ActivityBar) -> None:
+        """
+        Test that action buttons are not wider than the bar.
+        """
+
+        # given
+        widget.setFixedHeight(320)
+        widget.addItem("mdi6.folder", "Files")
+
+        # when
+        button: QToolButton = widget.addActionButton("mdi6.cog", "Settings")
+        QApplication.processEvents()
+
+        # then
+        assert widget.rect().contains(button.geometry())

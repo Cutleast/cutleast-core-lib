@@ -33,8 +33,11 @@ QToolButton[activity_action="true"] {
     background-color: transparent;
     border: none;
     border-radius: ${metrics.radius};
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 44px;
+    max-width: 44px;
+    min-height: 36px;
+    max-height: 36px;
+    padding: 0px;
 }
 QToolButton[activity_action="true"]:hover {
     background-color: ${colors.surface_hover};
