@@ -9,6 +9,9 @@ from PySide6.QtWidgets import QApplication, QPlainTextEdit
 from cutleast_core_lib.ui.utilities.text_edit_history import TextEditHistory
 from cutleast_core_lib.ui.widgets.collapsible_text_edit import CollapsibleTextEdit
 from cutleast_core_lib.ui.widgets.line_number_text_edit import LineNumberTextEdit
+from cutleast_core_lib.ui.widgets.action_script_highlighter import (
+    ActionScriptHighlighter,
+)
 from cutleast_core_lib.ui.widgets.log_widget import LogWidget
 from cutleast_core_lib.ui.widgets.stylesheet_text_edit import StylesheetTextEdit
 from cutleast_core_lib.ui.widgets.text_diff_view import TextDiffView
@@ -27,6 +30,13 @@ QPushButton[primary=true]:hover {
     padding: 6px;
 }"""
     """The text of the stylesheet edit."""
+
+    CODE: str = """function getWidth()
+{
+    // Comment
+    return Math.min(this.width, 100);
+}"""
+    """The code of the diff view with syntax highlighting."""
 
     @override
     @classmethod
@@ -83,6 +93,16 @@ QPushButton[primary=true]:hover {
         diff_view.set_titles(self.tr("Before"), self.tr("After"))
         diff_view.set_texts("\n".join(lines), "\n".join(changed_lines))
         self._add_section("TextDiffView", diff_view)
+
+        code_diff_view = TextDiffView()
+        code_diff_view.setFixedHeight(130)
+        code_diff_view.set_syntax_highlighter(ActionScriptHighlighter)
+        code_diff_view.set_texts(
+            TextEditsDemo.CODE, TextEditsDemo.CODE.replace("100", "this.maxWidth")
+        )
+        self._add_section(
+            self.tr("TextDiffView with ActionScriptHighlighter"), code_diff_view
+        )
 
     def __add_text_edit(self, title: str, text_edit: QPlainTextEdit) -> None:
         """
