@@ -65,6 +65,7 @@ class CollapsibleLabel(QLabel):
         if text is not None:
             self.setText(text)
 
+        self.__toggle_icon.refresh()
         self.adjustSize()
 
     def __init_ui(self) -> None:
@@ -74,13 +75,14 @@ class CollapsibleLabel(QLabel):
             self.__toggle_button,
             self.__toggle_button.setIcon,
             lambda: IconProvider.get_icon(
-                "arrow_up" if self.isExpanded() else "arrow_down"
+                "arrow_up" if self.isExpanded() else "arrow_down",
+                color_on=IconProvider.Color.Text,
             ),
         )
         self.__toggle_button.setObjectName("toggle_button")
+        self.__toggle_button.setProperty("transparent", True)
         self.__toggle_button.setCheckable(True)
         self.__toggle_button.setChecked(True)
-        # self.__toggle_button.setFixedSize(39, 36)
         self.__toggle_button.show()
 
     @override

@@ -94,7 +94,7 @@ QLCDNumber {
 
 /* Collapsible labels */
 CollapsibleLabel[expandable=true] {
-    padding-right: 40px;
+    padding-right: 38px;
 }
 CollapsibleLabel QPushButton#toggle_button {
     border-color: transparent;

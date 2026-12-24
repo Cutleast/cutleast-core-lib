@@ -6,7 +6,12 @@ from typing import Optional, override
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QResizeEvent
-from PySide6.QtWidgets import QPlainTextEdit, QPushButton, QSizePolicy, QWidget
+from PySide6.QtWidgets import (
+    QPlainTextEdit,
+    QPushButton,
+    QSizePolicy,
+    QWidget,
+)
 
 from ..theme.manager import ThemeManager
 from ..utilities.icon_provider import IconProvider
@@ -36,10 +41,13 @@ class CollapsibleTextEdit(QPlainTextEdit):
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
 
+        self.setProperty("has_button", True)
+
         self.__init_ui()
 
         self.__toggle_button.toggled.connect(self.__toggle)
 
+        self.__toggle_icon.refresh()
         self.adjustSize()
 
     def __init_ui(self) -> None:
@@ -49,13 +57,14 @@ class CollapsibleTextEdit(QPlainTextEdit):
             self.__toggle_button,
             self.__toggle_button.setIcon,
             lambda: IconProvider.get_icon(
-                "arrow_up" if self.isExpanded() else "arrow_down"
+                "arrow_up" if self.isExpanded() else "arrow_down",
+                color_on=IconProvider.Color.Text,
             ),
         )
         self.__toggle_button.setObjectName("toggle_button")
+        self.__toggle_button.setProperty("transparent", True)
         self.__toggle_button.setCheckable(True)
         self.__toggle_button.setChecked(True)
-        # self.__toggle_button.setFixedSize(39, 36)
         self.__toggle_button.show()
 
     @override
@@ -78,7 +87,7 @@ class CollapsibleTextEdit(QPlainTextEdit):
             self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         else:
             self.__toggle_button.setToolTip(self.tr("Expand"))
-            self.setFixedHeight(36)
+            self.setFixedHeight(30)
             self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
             self.verticalScrollBar().setValue(0)
 

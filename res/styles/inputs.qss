@@ -146,14 +146,14 @@ QDoubleSpinBox::down-button:disabled {
 }
 
 /* Collapsible text edit */
-CollapsibleTextEdit {
-    padding-right: 40px;
-    padding-top: ${metrics.spacing_s};
+CollapsibleTextEdit[expanded=false] {
+    border-color: ${colors.surface};
+    padding: ${metrics.spacing_xs} ${metrics.spacing_ms};
 }
 CollapsibleTextEdit[expanded=false]:focus {
     border-color: ${colors.border_strong};
 }
-CollapsibleTextEdit QPushButton#toggle_button {
+CollapsibleTextEdit QPushButton#toggle_button:checked {
     border-color: transparent;
 }
 
