@@ -62,7 +62,9 @@ class Clipboard:
             return False
 
         data: bytes = cast(bytes, mime_data.data(cls._mime_type).data())
-        payload: cls.ClipboardPayload = cls.ClipboardPayload.model_validate_json(data)
+        payload: Clipboard.ClipboardPayload = cls.ClipboardPayload.model_validate_json(
+            data
+        )
 
         return payload.type == obj_cls.__qualname__
 
@@ -88,7 +90,9 @@ class Clipboard:
             )
 
         data: bytes = cast(bytes, mime_data.data(cls._mime_type).data())
-        payload: cls.ClipboardPayload = cls.ClipboardPayload.model_validate_json(data)
+        payload: Clipboard.ClipboardPayload = cls.ClipboardPayload.model_validate_json(
+            data
+        )
 
         if payload.type != obj_cls.__qualname__:
             raise ValueError(

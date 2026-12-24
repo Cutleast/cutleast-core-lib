@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from enum import Enum
-from typing import Optional, override
+from typing import Optional, cast, override
 
 from PySide6.QtCore import QEasingCurve, QPoint, Qt, QVariantAnimation
 from PySide6.QtGui import (
@@ -436,7 +436,7 @@ class StackedWidget(QStackedWidget):
                 value (object): Current animation progress value.
             """
 
-            self.__overlay.setProgress(float(value))  # pyrefly: ignore [bad-argument-type]
+            self.__overlay.setProgress(cast(float, value))
 
         def on_anim_finished() -> None:
             if self.__animation is not animation:

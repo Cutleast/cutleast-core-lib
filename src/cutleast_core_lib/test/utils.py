@@ -116,7 +116,7 @@ class Utils:
         ):
             raise TypeError(f"'{field_name}' ({type(field)}) is not a {field_type}!")
 
-        return field  # type: ignore
+        return field
 
     @staticmethod
     def get_protected_field[T](obj: object, field_name: str, field_type: type[T]) -> T:

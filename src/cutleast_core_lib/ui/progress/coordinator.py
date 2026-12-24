@@ -127,6 +127,7 @@ class ProgressCoordinator(ProgressDisplay, QObject):
         for display in self.__displays:
             display.clearProgressBars()
 
+    @property
     @override
     def cancelled(self) -> SignalInstance:
         raise RuntimeError("A coordinator does not provide a cancelled signal.")

@@ -21,7 +21,7 @@ def include_literal_defaults(cls: type[ModelType]) -> type[ModelType]:
 
     # this dynamic wrapper class is required in order to set the model serializer before
     # Pydantic builds the model
-    class WrappedModel(cls):  # pyrefly: ignore [invalid-inheritance]
+    class WrappedModel(cls):
         @model_serializer(mode="wrap")
         def _serialize_literals(
             self, next_serializer: SerializerFunctionWrapHandler

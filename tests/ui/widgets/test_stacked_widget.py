@@ -157,7 +157,7 @@ class TestStackedWidget(BaseTest):
 
         # then
         assert stacked_widget.currentIndex() == 1
-        assert not stacked_widget._active
+        assert not stacked_widget._active  # pyright: ignore[reportPrivateUsage]
 
     def test_resizing_cancels_running_transition(
         self, stacked_widget: StackedWidget, qtbot: QtBot
@@ -174,11 +174,11 @@ class TestStackedWidget(BaseTest):
         # given
         stacked_widget.setDuration(5000)
         stacked_widget.slideInIndex(1)
-        assert stacked_widget._active
+        assert stacked_widget._active  # pyright: ignore[reportPrivateUsage]
 
         # when
         stacked_widget.resize(500, 350)
 
         # then
-        qtbot.waitUntil(lambda: not stacked_widget._active)
+        qtbot.waitUntil(lambda: not stacked_widget._active)  # pyright: ignore[reportPrivateUsage]
         assert stacked_widget.currentIndex() == 1

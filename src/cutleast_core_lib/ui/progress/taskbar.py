@@ -20,8 +20,7 @@ if sys.platform == "win32":
 
         cc.GetModule(tlb_path)
 
-        # pyrefly: ignore [missing-import]
-        import comtypes.gen.TaskbarLib as tbl  # noqa: E402, RUF100
+        import comtypes.gen.TaskbarLib as tbl  # noqa: E402, RUF100 # pyright: ignore[reportMissingImports]
 
         tlb = cc.CreateObject(
             "{56FDF344-FD6D-11d0-958A-006097C9A090}", interface=tbl.ITaskbarList3

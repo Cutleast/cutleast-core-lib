@@ -56,7 +56,7 @@ class CxFreezeBackend(BuildBackend):
         icon_path: Path | None,
         metadata: BuildMetadata,
     ) -> Path:
-        from cx_Freeze import Executable, setup  # pyrefly: ignore [missing-import]
+        from cx_Freeze import Executable, setup  # pyright: ignore[reportMissingImports]
 
         main_module = main_module.resolve()
         if icon_path is not None:

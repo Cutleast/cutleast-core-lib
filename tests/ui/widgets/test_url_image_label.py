@@ -28,7 +28,7 @@ class _ImageServer(BaseHTTPRequestHandler):
     Local server that provides images.
     """
 
-    responses: ClassVar[dict[str, bytes]] = {}
+    images: ClassVar[dict[str, bytes]] = {}
     """The content by its path. Other paths result in the error 404."""
 
     requests: ClassVar[list[str]] = []
@@ -46,7 +46,7 @@ class _ImageServer(BaseHTTPRequestHandler):
         if self.path.startswith("/slow"):
             _ImageServer.released.wait(10)
 
-        data: bytes = _ImageServer.responses.get(self.path, b"")
+        data: bytes = _ImageServer.images.get(self.path, b"")
         try:
             self.send_response(200 if data else 404)
             self.send_header("Content-Length", str(len(data)))
@@ -73,7 +73,7 @@ class TestUrlImageLabel(BaseTest):
             Generator[str]: The URL of the server.
         """
 
-        _ImageServer.responses = {
+        _ImageServer.images = {
             "/red": TestUrlImageLabel.create_image("red"),
             "/slow": TestUrlImageLabel.create_image("blue"),
             "/invalid": b"invalid",

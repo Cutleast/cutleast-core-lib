@@ -54,7 +54,7 @@ class Archive:
 
     class _EntryStream(RawIOBase):
         def __init__(self, entry: Any) -> None:
-            import libarchive  # pyrefly: ignore [missing-import]
+            import libarchive  # pyright: ignore[reportMissingImports]
 
             if not isinstance(entry, libarchive.ArchiveEntry):
                 raise TypeError(f"Expected libarchive.ArchiveEntry, got {type(entry)}")
@@ -400,7 +400,7 @@ class Archive:
 
         os.environ.setdefault("LIBARCHIVE", str(Archive.LIBARCHIVE_DLL_PATH))
 
-        import libarchive  # pyrefly: ignore [missing-import]
+        import libarchive  # pyright: ignore[reportMissingImports]
 
         file_paths: dict[Path, File] = {f.path: f for f in self.files}
 

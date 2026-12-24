@@ -16,7 +16,7 @@ from cutleast_core_lib.core.utilities.exceptions import TaskCancelledError
 from .display import ProgressDisplay
 
 
-class BaseProgressWidget(ProgressDisplay):  # pyright: ignore[reportImplicitAbstractClass]
+class BaseProgressWidget(ProgressDisplay):
     """
     Base class for all widgets that implement the ProgressDisplay interface.
 

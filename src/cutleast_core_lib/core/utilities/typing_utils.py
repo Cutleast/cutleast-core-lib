@@ -2,13 +2,14 @@
 Copyright (c) Cutleast
 """
 
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from typing import (
     TYPE_CHECKING,
     Literal,
     Optional,
     Protocol,
     Self,
+    TypeAlias,
     TypeVar,
     cast,
     get_origin,
@@ -19,7 +20,7 @@ _T = TypeVar("_T")
 
 
 if TYPE_CHECKING:
-    from abc import ABC as AbstractBase
+    AbstractBase: TypeAlias = ABC
 else:
 
     class AbstractBase:

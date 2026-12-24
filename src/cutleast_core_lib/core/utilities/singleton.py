@@ -81,7 +81,7 @@ class Singleton(AbstractBase):
         return cls.__instance
 
 
-# class SingletonQtMeta(type(QObject), type(Singleton)):  # pyright: ignore[reportGeneralTypeIssues]
+# class SingletonQtMeta(type(QObject), type(Singleton)):
 #     """
 #     Combined metaclass for Singleton + PySide6 Qt types to avoid metaclass conflicts.
 #     """
