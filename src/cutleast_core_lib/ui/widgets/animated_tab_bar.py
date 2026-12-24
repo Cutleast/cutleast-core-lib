@@ -71,6 +71,10 @@ class AnimatedTabBar(QTabBar):
     __destination: Optional[int]
     __animation: QVariantAnimation
     __layout_hint: QSize
+    __painting_tabs: bool
+
+    LABEL_BUTTON_GAP: int = 4
+    """Gap that Qt's styles add between a tab button and the tab label."""
 
     dragStarted = Signal(int, QDrag)
     """
@@ -151,6 +155,7 @@ class AnimatedTabBar(QTabBar):
         self.__press_index = -1
         self.__destination = None
         self.__layout_hint = QSize()
+        self.__painting_tabs = False
 
         super().__init__(parent)
 
@@ -300,7 +305,13 @@ class AnimatedTabBar(QTabBar):
         pixmap.setDevicePixelRatio(pixel_ratio)
         pixmap.fill(Qt.GlobalColor.transparent)
         option = QStyleOptionTab()
-        self.initStyleOption(option, index)
+
+        self.__painting_tabs = True
+        try:
+            self.initStyleOption(option, index)
+        finally:
+            self.__painting_tabs = False
+
         painter = QPainter(pixmap)
         # Stylesheet label layout uses the bar's original coordinates.
         painter.save()
@@ -508,6 +519,37 @@ class AnimatedTabBar(QTabBar):
         )
 
     @override
+    def initStyleOption(self, option: QStyleOptionTab, tabIndex: int) -> None:
+        super().initStyleOption(option, tabIndex)
+
+        # Qt also positions the real tab buttons with this option, so their sizes must
+        # only be changed for painting.
+        if (
+            self.__painting_tabs
+            and not self.__is_vertical()
+            and not option.icon.isNull()
+            and option.text
+        ):
+            self.__center_label(option, tabIndex)
+
+    def __center_label(self, option: QStyleOptionTab, index: int) -> None:
+        excess: int = self.tabRect(index).width() - self.tabSizeHint(index).width()
+        margin: int = excess // 2
+        if margin <= AnimatedTabBar.LABEL_BUTTON_GAP:
+            return
+
+        option.leftButtonSize = self.__reserve_width(option.leftButtonSize, margin)
+        option.rightButtonSize = self.__reserve_width(option.rightButtonSize, margin)
+
+    @staticmethod
+    def __reserve_width(button_size: QSize, width: int) -> QSize:
+        if button_size.isEmpty():
+            # The style adds the gap itself as soon as the size is not empty.
+            return QSize(width - AnimatedTabBar.LABEL_BUTTON_GAP, 1)
+
+        return QSize(button_size.width() + width, button_size.height())
+
+    @override
     def sizeHint(self) -> QSize:
         hint: QSize = super().sizeHint()
 
@@ -575,7 +617,14 @@ class AnimatedTabBar(QTabBar):
         if not self.__is_prepared:
             if self.__prepared:
                 self.__clear_feedback()
-            super().paintEvent(event)
+
+            self.__painting_tabs = True
+
+            try:
+                super().paintEvent(event)
+            finally:
+                self.__painting_tabs = False
+
             return
 
         painter = QPainter(self)

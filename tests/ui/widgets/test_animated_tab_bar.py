@@ -3,13 +3,14 @@ Copyright (c) Cutleast
 """
 
 import pytest
-from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QColor, QImage
-from PySide6.QtWidgets import QLabel
+from PySide6.QtCore import QRect, QSize, Qt
+from PySide6.QtGui import QColor, QIcon, QImage, QPixmap
+from PySide6.QtWidgets import QLabel, QTabBar, QTabWidget, QWidget
 from pytestqt.qtbot import QtBot
 
 from cutleast_core_lib.test.base_test import BaseTest
 from cutleast_core_lib.ui.theme.manager import ThemeManager
+from cutleast_core_lib.ui.widgets.animated_tab_bar import AnimatedTabBar
 from cutleast_core_lib.ui.widgets.tab_widget import TabWidget
 
 
@@ -196,3 +197,136 @@ class TestAnimatedTabBar(BaseTest):
 
         # then
         assert abs(distance_to_pill(True) - distance_to_pill(False)) <= 1
+
+    @staticmethod
+    def __add_icon(tab_widget: TabWidget) -> None:
+        """
+        Adds a plain magenta icon to the first tab.
+
+        Args:
+            tab_widget (TabWidget): The tab widget to modify.
+        """
+
+        pixmap = QPixmap(16, 16)
+        pixmap.fill(QColor("magenta"))
+        tab_widget.tabBar().setIconSize(QSize(16, 16))
+        tab_widget.setTabIcon(0, QIcon(pixmap))
+
+    @staticmethod
+    def __get_label_columns(tab_bar: QTabBar) -> tuple[list[int], list[int]]:
+        """
+        Finds the columns of the first tab that contain its icon and its text.
+
+        Args:
+            tab_bar (QTabBar): The tab bar to render.
+
+        Returns:
+            tuple[list[int], list[int]]: Columns with icon pixels and with text pixels.
+        """
+
+        image: QImage = tab_bar.grab().toImage()
+        rect: QRect = tab_bar.tabRect(0).adjusted(12, 8, -12, -8)
+        background: QColor = image.pixelColor(rect.right(), rect.center().y())
+        icon_columns: list[int] = []
+        text_columns: list[int] = []
+        for x in range(rect.left(), rect.right() + 1):
+            colors: list[QColor] = [
+                image.pixelColor(x, y) for y in range(rect.top(), rect.bottom() + 1)
+            ]
+            if QColor("magenta") in colors:
+                icon_columns.append(x)
+            elif any(color != background for color in colors):
+                text_columns.append(x)
+
+        return icon_columns, text_columns
+
+    def test_stretched_tab_keeps_icon_next_to_text(self, tab_widget: TabWidget) -> None:
+        """
+        Tests that icon and text are centered as one unit on a stretched tab.
+
+        Args:
+            tab_widget (TabWidget): The tab widget to test.
+        """
+
+        # given
+        tab_bar = tab_widget.tabBar()
+        TestAnimatedTabBar.__add_icon(tab_widget)
+        tab_bar.setExpanding(True)
+        tab_bar.setFixedWidth(780)
+
+        # when
+        icon, text = TestAnimatedTabBar.__get_label_columns(tab_bar)
+
+        # then
+        assert tab_bar.tabRect(0).width() > tab_bar.tabSizeHint(0).width() + 40
+        assert 0 < text[0] - icon[-1] <= 12
+        assert abs((icon[0] + text[-1]) // 2 - tab_bar.tabRect(0).center().x()) <= 8
+
+    def test_stretched_tab_does_not_move_tab_button(
+        self, qtbot: QtBot, tab_widget: TabWidget
+    ) -> None:
+        """
+        Tests that a tab button stays at the edge and does not overlap the label.
+
+        Args:
+            qtbot (QtBot): Fixture for managing Qt widgets.
+            tab_widget (TabWidget): The tab widget to test.
+        """
+
+        # given
+        tab_bar = tab_widget.tabBar()
+        TestAnimatedTabBar.__add_icon(tab_widget)
+        button = QWidget()
+        button.setFixedSize(16, 16)
+        tab_bar.setTabButton(0, QTabBar.ButtonPosition.RightSide, button)
+        tab_bar.setExpanding(True)
+        tab_bar.setFixedWidth(780)
+        qtbot.waitUntil(button.isVisible)
+
+        # when
+        icon, text = TestAnimatedTabBar.__get_label_columns(tab_bar)
+
+        # then
+        assert tab_bar.tabRect(0).right() - button.geometry().right() <= 24
+        assert 0 < text[0] - icon[-1] <= 12
+        assert text[-1] < button.geometry().left()
+
+    @pytest.mark.parametrize(
+        ("position", "with_icon"),
+        [
+            (QTabWidget.TabPosition.West, True),
+            (QTabWidget.TabPosition.North, False),
+        ],
+    )
+    def test_other_tabs_are_painted_natively(
+        self,
+        tab_widget: TabWidget,
+        monkeypatch: pytest.MonkeyPatch,
+        position: QTabWidget.TabPosition,
+        with_icon: bool,
+    ) -> None:
+        """
+        Tests that vertical tabs and tabs without an icon look like in a plain tab bar.
+
+        Args:
+            tab_widget (TabWidget): The tab widget to test.
+            monkeypatch (pytest.MonkeyPatch): Fixture for restoring the native painting.
+            position (QTabWidget.TabPosition): Position of the tab bar.
+            with_icon (bool): Whether the first tab has an icon.
+        """
+
+        # given
+        tab_bar = tab_widget.tabBar()
+        tab_widget.setTabPosition(position)
+        if with_icon:
+            TestAnimatedTabBar.__add_icon(tab_widget)
+        tab_bar.setExpanding(True)
+        tab_bar.setFixedSize(780, 280)
+
+        # when
+        image: QImage = tab_bar.grab().toImage()
+        monkeypatch.delattr(AnimatedTabBar, "initStyleOption")
+        native_image: QImage = tab_bar.grab().toImage()
+
+        # then
+        assert image == native_image
