@@ -8,6 +8,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import ClassVar, Optional, Protocol, cast, override
 
+import shiboken6
 from pydantic import BaseModel, ConfigDict
 from PySide6.QtCore import QByteArray, QEvent, QObject, Signal
 from PySide6.QtWidgets import QCheckBox, QWidget
@@ -77,7 +78,9 @@ class WidgetStateManager(SingletonQObject):
                 bool: Whether the event was handled.
             """
 
-            if event.type() == QEvent.Type.Hide:
+            # A widget that is still visible on destruction receives a hide event while
+            # its Python wrapper is already invalidated, so its state cannot be read.
+            if event.type() == QEvent.Type.Hide and shiboken6.isValid(watched):
                 self.save_state()
 
             return super().eventFilter(watched, event)
