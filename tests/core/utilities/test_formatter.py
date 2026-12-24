@@ -5,6 +5,7 @@ Copyright (c) Cutleast
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from pytest_mock import MockerFixture
 
 from cutleast_core_lib.core.utilities.formatter import Formatter
 
@@ -155,3 +156,19 @@ class TestFormatter:
 
         # then
         assert expected_output == real_output
+
+    def test_scale_value_localized(self, mocker: MockerFixture) -> None:
+        """
+        Tests `core.utilities.formatter.Formatter.scale_value()` with the decimal
+        separator of another locale.
+
+        Args:
+            mocker (MockerFixture): The mocker fixture.
+        """
+
+        # given
+        mocker.patch.object(Formatter, "get_decimal_separator", return_value=",")
+
+        # then
+        assert Formatter.scale_value(1234567.89) == "1,18 MB"
+        assert Formatter.scale_value(123) == "123 B"

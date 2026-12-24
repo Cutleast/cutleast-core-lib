@@ -252,7 +252,8 @@ class Formatter:
     def scale_value(value: float, unit: str = "B", factor: int = 1024) -> str:
         """
         Scales a value to its proper format with a unit and a factor as
-        scaling and returns it as string; for e.g:
+        scaling and returns it as string with the locale-specific decimal separator;
+        for e.g:
 
             1253656 => '1.20 MB'
 
@@ -267,13 +268,15 @@ class Formatter:
             str: Scaled value with unit and scale suffix.
         """
 
+        decimal_sep: str = Formatter.get_decimal_separator()
+
         for suffix in ["", "K", "M", "G", "T", "P", "H"]:
             if abs(value) < factor:
                 if f"{value:.2f}".split(".")[1] == "00":
                     return f"{int(value)} {suffix}{unit}"
 
-                return f"{value:.2f} {suffix}{unit}"
+                return f"{value:.2f}".replace(".", decimal_sep) + f" {suffix}{unit}"
 
             value /= factor
 
-        return str(value)
+        return str(value).replace(".", decimal_sep)
