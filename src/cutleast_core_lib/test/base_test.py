@@ -9,6 +9,7 @@ import sys
 from abc import ABCMeta
 from collections.abc import Generator
 from pathlib import Path
+from typing import Optional
 
 import pytest
 from pyfakefs.fake_filesystem import FakeFilesystem
@@ -126,19 +127,30 @@ class BaseTest(metaclass=ABCMeta):
         Utils.reset_singleton(ThemeManager)
 
     @pytest.fixture
-    def cache(self, test_fs: FakeFilesystem) -> Cache:
+    def cache(self, test_fs: FakeFilesystem) -> Generator[Cache]:
         """
-        Returns the cache for the tests. Initializes it with the fake filesystem, if
-        needed.
+        Provides the cache for the tests. Initializes it with the fake filesystem, if
+        needed, and removes it afterwards.
 
         Args:
             test_fs (FakeFilesystem): The fake filesystem.
 
-        Returns:
-            Cache: The cache.
+        Yields:
+            Generator[Cache]: The cache.
         """
 
-        return Cache.get_optional() or Cache(Path("test_cache"), "development")
+        existing_cache: Optional[Cache] = Cache.get_optional()
+        if existing_cache is not None:
+            yield existing_cache
+            return
+
+        cache = Cache(Path("test_cache"), "development")
+
+        yield cache
+
+        # The cache must not outlive the fake filesystem.
+        cache.clear_caches()
+        Utils.reset_singleton(Cache)
 
     @pytest.fixture
     def clipboard(self, monkeypatch: pytest.MonkeyPatch) -> Generator[ClipboardMock]:
