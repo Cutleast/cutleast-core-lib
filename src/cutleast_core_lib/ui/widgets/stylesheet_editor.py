@@ -4,6 +4,7 @@ Copyright (c) Cutleast
 
 from typing import override
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QCloseEvent, QKeySequence, QShortcut, QTextCursor
 from PySide6.QtWidgets import (
     QApplication,
@@ -24,6 +25,7 @@ from ..theme.ui_mode import UiMode
 from ..utilities.icon_provider import IconProvider
 from ..utilities.widget_inspector import WidgetInspector
 from .copy_button import CopyButton
+from .divider import Divider
 from .enum_dropdown import EnumDropdown
 from .icon_button import IconButton
 from .search_bar import SearchBar
@@ -58,6 +60,7 @@ class StylesheetEditorWidget(QWidget):
     __insert_selector_button: QPushButton
 
     __inspect_button: QPushButton
+    __copy_theme_button: CopyButton
     __ui_mode_dropdown: EnumDropdown[UiMode]
     __revert_button: QPushButton
     __apply_button: QPushButton
@@ -91,6 +94,7 @@ class StylesheetEditorWidget(QWidget):
         self.__inspector.cancelled.connect(self.__cancel_inspection)
         self.__find_shortcut.activated.connect(self.__show_search)
         self.__escape_shortcut.activated.connect(self.__handle_escape)
+        self.__copy_theme_button.clicked.connect(self.__copy_theme)
         self.__ui_mode_dropdown.currentValueChanged.connect(self.__on_ui_mode_changed)
 
         ThemeManager.get().theme_changed.connect(self.__on_theme_changed)
@@ -235,6 +239,12 @@ class StylesheetEditorWidget(QWidget):
         hlayout.addWidget(self.__inspect_button)
         hlayout.addStretch()
 
+        self.__copy_theme_button = CopyButton()
+        self.__copy_theme_button.setToolTip(self.tr("Copy theme"))
+        hlayout.addWidget(self.__copy_theme_button)
+
+        hlayout.addWidget(Divider(Qt.Orientation.Vertical))
+
         ui_mode_label = QLabel(self.tr("UI mode:"))
         hlayout.addWidget(ui_mode_label)
 
@@ -378,6 +388,10 @@ class StylesheetEditorWidget(QWidget):
 
         if messagebox.exec() == QMessageBox.StandardButton.Yes:
             self.__revert_stylesheet(apply=False)
+
+    def __copy_theme(self) -> None:
+        theme_json: str = ThemeManager.get().theme.model_dump_json(indent=4)
+        QApplication.clipboard().setText(theme_json)
 
     @override
     def closeEvent(self, event: QCloseEvent) -> None:
