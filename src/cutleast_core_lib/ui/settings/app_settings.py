@@ -7,7 +7,6 @@ from typing import Optional, override
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox,
-    QFormLayout,
     QGroupBox,
     QPushButton,
     QSpinBox,
@@ -27,6 +26,7 @@ from cutleast_core_lib.ui.theme.ui_mode import UiMode
 
 from ..widgets.color_edit import ColorLineEdit
 from ..widgets.enum_dropdown import EnumDropdown
+from ..widgets.form_grid_layout import FormGridLayout
 from ..widgets.spin_box import SpinBox
 from .settings_page import SettingsPage
 
@@ -39,7 +39,7 @@ class AppSettings(SettingsPage[AppConfig]):
     _cache: Optional[Cache]
 
     _vlayout: QVBoxLayout
-    _basic_flayout: QFormLayout
+    _basic_flayout: FormGridLayout
     __logs_num_box: QSpinBox
     __log_level_box: EnumDropdown[Logger.Level]
     __log_visible: QCheckBox
@@ -97,7 +97,7 @@ class AppSettings(SettingsPage[AppConfig]):
     def __init_basic_settings(self) -> None:
         basic_group = QGroupBox(self.tr("Basic App Settings"))
         self._vlayout.addWidget(basic_group)
-        self._basic_flayout = QFormLayout()
+        self._basic_flayout = FormGridLayout()
         self._basic_flayout.setContentsMargins(0, -1, 0, -1)
         basic_group.setLayout(self._basic_flayout)
 
