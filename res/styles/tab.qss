@@ -20,7 +20,7 @@ QTabBar::tab {
     border-radius: ${metrics.radius};
     color: ${texts.subtitle.color};
     font-weight: ${texts.subtitle.weight};
-    font-family: ${texts.subtitle.family};
+    font-family: ${texts.emphasized.family};
     font-size: ${texts.text.size};
     margin: ${metrics.spacing_s};
 }
