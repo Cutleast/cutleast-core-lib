@@ -13,7 +13,6 @@ from PySide6.QtGui import (
     QMouseEvent,
     QPainter,
     QPaintEvent,
-    QPalette,
     QPixmap,
     QResizeEvent,
 )
@@ -157,12 +156,14 @@ class StackedWidget(QStackedWidget):
                     )
 
                 case StackedWidget.Transition.Alpha:
-                    painter.fillRect(
-                        self.rect(),
-                        self.__parent.palette().brush(QPalette.ColorRole.Window),
-                    )
                     painter.setOpacity(1.0 - self.__progress)
                     painter.drawPixmap(self.__current_start, self.__current_pixmap)
+                    # Additive blending of premultiplied pixels results in an exact
+                    # crossfade including the alpha channel, so transparent panes keep
+                    # showing the real background behind the overlay.
+                    painter.setCompositionMode(
+                        QPainter.CompositionMode.CompositionMode_Plus
+                    )
                     painter.setOpacity(self.__progress)
                     painter.drawPixmap(self.__next_end, self.__next_pixmap)
 
@@ -405,6 +406,10 @@ class StackedWidget(QStackedWidget):
 
         pixmap_current: QPixmap = current_widget.grab()
         pixmap_next: QPixmap = next_widget.grab()
+
+        # The overlay renders the snapshots, so the real pane must not show through
+        # their transparent areas.
+        current_widget.hide()
 
         self.__overlay.setTransition(
             pixmap_current,
