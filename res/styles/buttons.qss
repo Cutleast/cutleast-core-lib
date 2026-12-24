@@ -134,6 +134,10 @@ QRadioButton:disabled {
     font-weight: ${texts.text.weight};
     padding: ${metrics.spacing_s};
 }
+QCheckBox:disabled,
+QRadioButton:disabled {
+    color: ${texts.secondary.color};
+}
 
 QCheckBox::indicator:checked {
     image: url(${resources.checkmark});
