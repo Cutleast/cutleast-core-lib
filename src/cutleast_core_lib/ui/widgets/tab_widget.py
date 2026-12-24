@@ -168,7 +168,8 @@ class TabWidget(QWidget):
             Optional[QWidget]: Widget shown by the current tab.
         """
 
-        return self.__pane.currentWidget()
+        # The pane only switches its current widget after the transition finished.
+        return self.__pane.widget(self.currentIndex())
 
     def widget(self, index: int) -> Optional[QWidget]:
         """
