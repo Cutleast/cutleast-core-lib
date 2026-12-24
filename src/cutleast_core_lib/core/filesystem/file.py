@@ -8,7 +8,7 @@ from typing import Self, override
 
 from pydantic import BaseModel
 
-from ..utilities.scale import scale_value
+from ..utilities.formatter import Formatter
 from .utils import get_file_identifier, open_in_explorer, open_with_default_application
 
 
@@ -73,7 +73,7 @@ class File(BaseModel, frozen=True):
 
     @override
     def __repr__(self) -> str:
-        return f"{self.path} ({scale_value(self.size)})"
+        return f"{self.path} ({Formatter.scale_value(self.size)})"
 
     def get_identifier(self) -> str:
         """

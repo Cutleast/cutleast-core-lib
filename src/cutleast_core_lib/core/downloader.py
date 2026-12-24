@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QApplication
 from cutleast_core_lib.core.filesystem.utils import add_suffix
 
 from .multithreading.progress import ProgressUpdate, UpdateCallback, update
-from .utilities.scale import scale_value
+from .utilities.formatter import Formatter
 
 
 class Downloader(QObject):
@@ -165,8 +165,8 @@ class Downloader(QObject):
                         ProgressUpdate(
                             status_text=(
                                 self.tr("Downloading '{0}'...").format(file_name)
-                                + f" ({scale_value(current_size)} / "
-                                + f"{scale_value(total_size)})"
+                                + f" ({Formatter.scale_value(current_size)} / "
+                                + f"{Formatter.scale_value(total_size)})"
                             ),
                             value=current_size,
                             maximum=total_size,

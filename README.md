@@ -26,9 +26,9 @@ Run this from the root of your project to add from the master branch to your dep
 ## Basic Usage
 
 ```py
-from cutleast_core_lib.core.utilities.scale import scale_value
+from cutleast_core_lib.core.utilities.formatter import Formatter
 
-print(scale_value(1253656678)) # '1.17 GB'
+print(Formatter.scale_value(1253656678)) # '1.17 GB'
 ```
 
 ## Gallery

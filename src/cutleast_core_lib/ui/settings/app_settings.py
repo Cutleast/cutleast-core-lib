@@ -21,8 +21,8 @@ from cutleast_core_lib.core.config.exceptions import ConfigValidationError
 from cutleast_core_lib.core.config.manager import ConfigManager
 from cutleast_core_lib.core.config.validation_utils import ValidationUtils
 from cutleast_core_lib.core.filesystem.scanner import DirectoryScanner
+from cutleast_core_lib.core.utilities.formatter import Formatter
 from cutleast_core_lib.core.utilities.logger import Logger
-from cutleast_core_lib.core.utilities.scale import scale_value
 from cutleast_core_lib.ui.theme.ui_mode import UiMode
 
 from ..widgets.color_edit import ColorLineEdit
@@ -133,9 +133,10 @@ class AppSettings(SettingsPage[AppConfig]):
             self._cache is not None and self._cache.path.is_dir()
         )
         if self._cache is not None and self._cache.path.is_dir():
+            cache_size: int = DirectoryScanner.get_folder_size(self._cache.path)
             self.__clear_cache_button.setText(
                 self.__clear_cache_button.text()
-                + f" ({scale_value(DirectoryScanner.get_folder_size(self._cache.path))})"
+                + f" ({Formatter.scale_value(cache_size)})"
             )
         self._basic_flayout.addRow(self.__clear_cache_button)
 
