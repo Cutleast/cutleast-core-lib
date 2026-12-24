@@ -11,11 +11,17 @@ from cutleast_core_lib.core.utilities.hash import sha256_hash
 
 from ..cache.cache import Cache
 
+WEB_CACHE_FOLDER: Path = Path("web_cache")
+"""The subfolder for downloaded content within the cache folder."""
+
+WEB_CACHE_MAX_AGE: int = 60 * 60 * 24
+"""The time in seconds after which cached content is downloaded again."""
+
 
 @Cache.persistent_cache(
-    cache_subfolder=Path("web_cache"),
+    cache_subfolder=WEB_CACHE_FOLDER,
     id_generator=lambda url: sha256_hash(url.encode("utf8")),
-    max_age=60 * 60 * 24,
+    max_age=WEB_CACHE_MAX_AGE,
 )
 def get_raw_web_content(url: str) -> bytes:
     """

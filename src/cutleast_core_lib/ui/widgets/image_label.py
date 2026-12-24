@@ -60,7 +60,33 @@ class ImageLabel(QLabel):
 
         self.__update_image()
 
+    def setRounded(self, rounded: bool) -> None:
+        """
+        Sets whether the image should be displayed with rounded corners.
+
+        Args:
+            rounded (bool): `True` to enable rounded corners, `False` to disable.
+        """
+
+        self.__round_pixmap = rounded
+        self.__update_image()
+
+    def setDoubleClickable(self, double_clickable: bool) -> None:
+        """
+        Sets whether the image opens in a separate window when it is double-clicked.
+
+        Args:
+            double_clickable (bool): `True` to enable the window, `False` to disable.
+        """
+
+        self.__enable_viewer = double_clickable
+
     def __update_image(self) -> None:
+        # A null pixmap can neither be scaled nor rounded.
+        if self.__current_pixmap.isNull():
+            super().setPixmap(self.__current_pixmap)
+            return
+
         scaled_pixmap: QPixmap = self.__current_pixmap.scaled(
             self.size(),
             Qt.AspectRatioMode.KeepAspectRatio,
@@ -76,7 +102,7 @@ class ImageLabel(QLabel):
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         super().mouseDoubleClickEvent(event)
 
-        if self.__enable_viewer:
+        if self.__enable_viewer and not self.__current_pixmap.isNull():
             self.__open_in_viewer()
 
     def __open_in_viewer(self) -> None:
