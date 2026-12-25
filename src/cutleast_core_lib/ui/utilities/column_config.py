@@ -726,6 +726,15 @@ class _ItemColorDelegate(QStyledItemDelegate):
         text_rect = style.subElementRect(
             QStyle.SubElement.SE_ItemViewItemText, option, option.widget
         )
+        # Qt adds the same margin on both sides when it paints the text of an item.
+        margin: int = (
+            style.pixelMetric(
+                QStyle.PixelMetric.PM_FocusFrameHMargin, option, option.widget
+            )
+            + 1
+        )
+        text_rect.adjust(margin, 0, -margin, 0)
+
         text: str = QFontMetrics(option.font).elidedText(
             option.text,
             option.textElideMode,
